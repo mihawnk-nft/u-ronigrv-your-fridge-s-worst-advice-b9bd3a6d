@@ -13,6 +13,11 @@ LINE = (
 
 
 def main():
+    # Guard the gate before writing: one line, 1-280 chars, not blank.
+    # Fail loudly instead of silently shipping an invalid entry.
+    assert "\n" not in LINE, "entry must be a single line"
+    assert 1 <= len(LINE) <= 280, "entry must be 1-280 characters"
+    assert LINE.strip(), "entry must not be only whitespace"
     out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
